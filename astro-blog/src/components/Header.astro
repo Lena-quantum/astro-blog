@@ -1,0 +1,88 @@
+---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+---
+
+<header>
+	<nav>
+		<div class="wordmark">
+			<a href="/">{SITE_TITLE}</a>
+		</div>
+		<div class="nav-links">
+			<HeaderLink href="/blog">Blog</HeaderLink>
+			<HeaderLink href="/about">About</HeaderLink>
+		</div>
+	</nav>
+</header>
+
+<style>
+	header {
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		margin: 0;
+		padding: 0 1.5em;
+		background: rgba(255, 255, 255, 0.85);
+		backdrop-filter: blur(20px);
+		-webkit-backdrop-filter: blur(20px);
+		border-bottom: 1px solid var(--apple-border);
+	}
+
+	nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		max-width: var(--max-width);
+		margin: 0 auto;
+		height: 52px;
+	}
+
+	.wordmark a {
+		font-size: 1.05rem;
+		font-weight: 600;
+		color: var(--apple-text);
+		text-decoration: none;
+		letter-spacing: -0.01em;
+		transition: color 0.15s ease;
+	}
+
+	.wordmark a:hover {
+		color: var(--apple-accent);
+	}
+
+	.nav-links {
+		display: flex;
+		align-items: center;
+		gap: 0.25em;
+	}
+
+	.nav-links :global(a) {
+		padding: 0.4em 0.8em;
+		color: var(--apple-text-secondary);
+		font-size: 0.95rem;
+		font-weight: 400;
+		text-decoration: none;
+		border-radius: 6px;
+		transition: color 0.15s ease, background-color 0.15s ease;
+	}
+
+	.nav-links :global(a:hover) {
+		color: var(--apple-text);
+		background-color: var(--apple-surface);
+	}
+
+	.nav-links :global(a.active) {
+		color: var(--apple-accent);
+		font-weight: 500;
+	}
+
+	@media (max-width: 480px) {
+		header {
+			padding: 0 1em;
+		}
+
+		.wordmark a {
+			font-size: 0.95rem;
+		}
+	}
+</style>
